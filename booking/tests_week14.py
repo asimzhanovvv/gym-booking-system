@@ -9,12 +9,14 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.utils import timezone
 
+from .testclock import start_midday_clock
 from .models import ClassSession, Membership, MembershipPlan, Trainer
 from .services import BookingError, register_member
 
 
 class Base(TestCase):
     def setUp(self):
+        start_midday_clock(self)
         self.plan = MembershipPlan.objects.create(name="Monthly", price=15000, duration_days=30)
         self.trainer = Trainer.objects.create(full_name="Aliya")
         now = timezone.now()

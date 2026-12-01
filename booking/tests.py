@@ -10,6 +10,7 @@ from django.db import IntegrityError, transaction
 from django.test import TestCase
 from django.utils import timezone
 
+from .testclock import start_midday_clock
 from .models import Booking, ClassSession, GymVisit, Membership, MembershipPlan, Payment, Trainer
 from .services import (BookingError, activate_cash, active_membership, book_class, buy_membership, cancel_booking,
                        check_in, delete_account, mark_attendance, register_member)
@@ -17,6 +18,7 @@ from .services import (BookingError, activate_cash, active_membership, book_clas
 
 class GymTests(TestCase):
     def setUp(self):
+        start_midday_clock(self)
         self.plan = MembershipPlan.objects.create(name="Monthly", price=15000, duration_days=30)
         t = Trainer.objects.create(full_name="Aliya")
         now = timezone.now()
